@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Dashboard — Sunrise & Sunset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="sky-bg">
+    <div class="sky-layer layer-1"></div>
+    <div class="sky-layer layer-2"></div>
+    <div class="sky-layer layer-3"></div>
+    <div class="sun-orb"></div>
+  </div>
+
+  <div class="page-wrap">
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">☀</span>
+          <span class="brand-text">Solar<em>Dashboard</em></span>
+        </div>
+        <p class="brand-sub">Sunrise & Sunset Times, Anywhere on Earth</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Control Panel -->
+      <section class="control-panel" aria-label="Location search">
+        <div class="control-inner">
+          <div class="control-group">
+            <label for="location-select" class="control-label">Choose a Location</label>
+            <div class="select-wrap">
+              <select id="location-select">
+                <option value="">— Select a city —</option>
+                <option value="41.8781,-87.6298">Chicago, IL, USA</option>
+                <option value="40.7128,-74.0060">New York City, NY, USA</option>
+                <option value="34.0522,-118.2437">Los Angeles, CA, USA</option>
+                <option value="51.5074,-0.1278">London, England</option>
+                <option value="48.8566,2.3522">Paris, France</option>
+                <option value="35.6762,139.6503">Tokyo, Japan</option>
+                <option value="-33.8688,151.2093">Sydney, Australia</option>
+                <option value="55.7558,37.6173">Moscow, Russia</option>
+                <option value="-22.9068,-43.1729">Rio de Janeiro, Brazil</option>
+                <option value="1.3521,103.8198">Singapore</option>
+                <option value="64.1355,-21.8954">Reykjavik, Iceland</option>
+                <option value="19.4326,-99.1332">Mexico City, Mexico</option>
+                <option value="28.6139,77.2090">New Delhi, India</option>
+                <option value="-1.2921,36.8219">Nairobi, Kenya</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="control-divider">
+            <span>or</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Use Your Location</label>
+            <button id="geo-btn" class="btn btn-geo" aria-label="Get current location">
+              <span class="btn-icon">◎</span>
+              <span>Detect Location</span>
+            </button>
+          </div>
+
+          <div class="control-group control-submit">
+            <button id="search-btn" class="btn btn-primary">
+              <span class="btn-icon">✦</span>
+              <span>Get Solar Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div id="error-msg" class="error-banner" role="alert" aria-live="polite" hidden>
+          <span class="error-icon">⚠</span>
+          <span id="error-text">Something went wrong.</span>
+        </div>
+      </section>
+
+      <!-- Loading state -->
+      <div id="loading" class="loading-state" hidden aria-live="polite">
+        <div class="loading-orb"></div>
+        <p>Fetching solar data…</p>
+      </div>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="dashboard" aria-label="Solar data">
+
+        <div class="location-label" id="location-label">
+          <span class="location-pin">⊕</span>
+          <span id="location-name">Select a location above to begin</span>
+        </div>
+
+        <!-- Today Card -->
+        <div class="day-card" id="card-today">
+          <div class="day-card-header">
+            <div class="day-badge today-badge">Today</div>
+            <div class="day-date" id="today-date">—</div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric" data-key="today-sunrise">
+              <div class="metric-icon">🌅</div>
+              <div class="metric-label">Sunrise</div>
+              <div class="metric-value" id="today-sunrise">—</div>
+            </div>
+            <div class="metric" data-key="today-sunset">
+              <div class="metric-icon">🌇</div>
+              <div class="metric-label">Sunset</div>
+              <div class="metric-value" id="today-sunset">—</div>
+            </div>
+            <div class="metric" data-key="today-dawn">
+              <div class="metric-icon">🌤</div>
+              <div class="metric-label">Dawn</div>
+              <div class="metric-value" id="today-dawn">—</div>
+            </div>
+            <div class="metric" data-key="today-dusk">
+              <div class="metric-icon">🌆</div>
+              <div class="metric-label">Dusk</div>
+              <div class="metric-value" id="today-dusk">—</div>
+            </div>
+            <div class="metric" data-key="today-solar-noon">
+              <div class="metric-icon">☀️</div>
+              <div class="metric-label">Solar Noon</div>
+              <div class="metric-value" id="today-solar-noon">—</div>
+            </div>
+            <div class="metric" data-key="today-day-length">
+              <div class="metric-icon">⏱</div>
+              <div class="metric-label">Day Length</div>
+              <div class="metric-value" id="today-day-length">—</div>
+            </div>
+            <div class="metric metric-wide" data-key="today-timezone">
+              <div class="metric-icon">🌐</div>
+              <div class="metric-label">Time Zone</div>
+              <div class="metric-value" id="today-timezone">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tomorrow Card -->
+        <div class="day-card" id="card-tomorrow">
+          <div class="day-card-header">
+            <div class="day-badge tomorrow-badge">Tomorrow</div>
+            <div class="day-date" id="tomorrow-date">—</div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric" data-key="tmrw-sunrise">
+              <div class="metric-icon">🌅</div>
+              <div class="metric-label">Sunrise</div>
+              <div class="metric-value" id="tmrw-sunrise">—</div>
+            </div>
+            <div class="metric" data-key="tmrw-sunset">
+              <div class="metric-icon">🌇</div>
+              <div class="metric-label">Sunset</div>
+              <div class="metric-value" id="tmrw-sunset">—</div>
+            </div>
+            <div class="metric" data-key="tmrw-dawn">
+              <div class="metric-icon">🌤</div>
+              <div class="metric-label">Dawn</div>
+              <div class="metric-value" id="tmrw-dawn">—</div>
+            </div>
+            <div class="metric" data-key="tmrw-dusk">
+              <div class="metric-icon">🌆</div>
+              <div class="metric-label">Dusk</div>
+              <div class="metric-value" id="tmrw-dusk">—</div>
+            </div>
+            <div class="metric" data-key="tmrw-solar-noon">
+              <div class="metric-icon">☀️</div>
+              <div class="metric-label">Solar Noon</div>
+              <div class="metric-value" id="tmrw-solar-noon">—</div>
+            </div>
+            <div class="metric" data-key="tmrw-day-length">
+              <div class="metric-icon">⏱</div>
+              <div class="metric-label">Day Length</div>
+              <div class="metric-value" id="tmrw-day-length">—</div>
+            </div>
+            <div class="metric metric-wide" data-key="tmrw-timezone">
+              <div class="metric-icon">🌐</div>
+              <div class="metric-label">Time Zone</div>
+              <div class="metric-value" id="tmrw-timezone">—</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Solar data provided by <a href="https://sunrisesunset.io/" target="_blank" rel="noopener">SunriseSunset.io</a> — free API for sunrise &amp; sunset times.</p>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="app.js"></script>
+</body>
+</html>
